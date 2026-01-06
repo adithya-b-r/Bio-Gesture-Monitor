@@ -63,13 +63,15 @@ A real-time health monitoring solution that combines wearable sensors, fall dete
 
 ## 🏗️ System Architecture
 
-```
-┌─────────────────┐      ┌──────────────┐      ┌─────────────────┐
-│   ESP32 Device  │ ───> │   Firebase   │ ───> │  Next.js Web    │
-│  + MAX30100     │      │   Firestore  │      │    Dashboard    │
-│  + Accelerometer│      │              │      │   + AI Engine   │
-└─────────────────┘      └──────────────┘      └─────────────────┘
-```
+
+![Blynk Dashboard](./images/system-flow.png)
+
+
+Notes:
+- Sensor devices (ESP32) send telemetry to the Blynk Cloud.
+- Blynk's Webhook feature forwards those payloads to the Next.js API route at `src/app/api/webhook/route.js`.
+- The Next.js API receives the webhook POST and writes the readings to Firebase Firestore via `src/lib/firebase.js`.
+- The dashboard (Next.js) reads data from Firestore for real-time UI and AI analysis.
 
 ### Technology Stack
 
@@ -137,7 +139,7 @@ A real-time health monitoring solution that combines wearable sensors, fall dete
 
 ### POST `/api/webhook`
 
-Receives sensor data from ESP32 device and stores it in Firebase.
+Receives sensor data forwarded by the Blynk Webhook (from Blynk Cloud) and stores it in Firebase Firestore. The webhook is handled by the Next.js API route at `src/app/api/webhook/route.js`, which writes incoming payloads to Firestore via `src/lib/firebase.js`.
 
 **Request Body:**
 ```json
@@ -341,14 +343,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-## 📞 Support
-
-For support, email adithyabr.dev@gmail.com or open an issue in the repository.
-
----
-
 <div align="center">
   <strong>Built with ❤️ for Better Healthcare</strong>
   <br>
-  <sub>Version 2.0.4 // Build 2024</sub>
+  <sub>Version 2.0.4 // Build 2026</sub>
 </div>
